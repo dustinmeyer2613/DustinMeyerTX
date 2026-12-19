@@ -1,5 +1,16 @@
 export type AppView = 'home' | 'privacy'
 
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '') || ''
+
+function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, '') || '/'
+  if (BASE_PATH && (trimmed === BASE_PATH || trimmed.startsWith(`${BASE_PATH}/`))) {
+    const withoutBase = trimmed.slice(BASE_PATH.length)
+    return withoutBase || '/'
+  }
+  return trimmed
+}
+
 export function getViewFromLocation(
   location: Pick<Location, 'pathname' | 'hash'> = window.location,
 ): AppView {
@@ -8,7 +19,7 @@ export function getViewFromLocation(
     return 'privacy'
   }
 
-  const path = location.pathname.replace(/\/+$/, '') || '/'
+  const path = normalizePath(location.pathname)
   if (path === '/privacy' || path.endsWith('/privacy')) {
     return 'privacy'
   }
