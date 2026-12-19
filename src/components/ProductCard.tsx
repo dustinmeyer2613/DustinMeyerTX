@@ -1,4 +1,5 @@
 import type { Favorite } from '../data/favorites'
+import { trackAmazonProductClick } from '../lib/analytics'
 
 type ProductCardProps = {
   item: Favorite
@@ -22,6 +23,9 @@ export function ProductCard({ item, index }: ProductCardProps) {
         href={item.url}
         target="_blank"
         rel="noopener noreferrer sponsored"
+        onClick={() => {
+          trackAmazonProductClick(item.id, item.name)
+        }}
       >
         View on Amazon (paid link)
         <span aria-hidden="true">↗</span>

@@ -51,9 +51,11 @@ export function PrivacyPage() {
           details, or precise location from you.
         </p>
         <p>
-          The site does not use advertising cookies, analytics pixels, or
-          third-party trackers of its own. Your browser may still store ordinary
-          technical data needed to load the page, such as cached files.
+          This site uses GoatCounter for cookieless, privacy-friendly aggregate
+          visit and link-click counts. GoatCounter does not use cookies or store
+          personal data. The site does not use advertising cookies. Your browser
+          may still store ordinary technical data needed to load the page, such
+          as cached files.
         </p>
       </section>
 
