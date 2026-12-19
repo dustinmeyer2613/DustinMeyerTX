@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ranch Favorites · Rancher Dustin</title>
+    <script>
+      (function () {
+        var base = '/DustinMeyerTX/'
+        var path = window.location.pathname
+        var search = window.location.search
+        var hash = window.location.hash
+        var relative = path.indexOf(base) === 0 ? path.slice(base.length) : path.replace(/^\//, '')
+        var target = base
+
+        if (relative.replace(/\/+$/, '') === 'privacy' || /(?:^|\/)privacy\/?$/.test(path)) {
+          target = base + '#/privacy'
+        } else if (hash) {
+          target = base + hash
+        }
+
+        window.location.replace(target + search)
+      })()
+    </script>
+  </head>
+  <body>
+    <p><a href="/DustinMeyerTX/">Ranch Favorites</a></p>
+  </body>
+</html>
